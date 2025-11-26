@@ -1,0 +1,243 @@
+﻿<Page x:Class="CharityApp.Views.UserProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Профиль пользователя">
+    <Page.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E3F2FD" Offset="0"/>
+            <GradientStop Color="#BBDEFB" Offset="1"/>
+        </LinearGradientBrush>
+    </Page.Background>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Карточка профиля -->
+                <RowDefinition Height="Auto"/>
+                <!-- Вкладки -->
+                <RowDefinition Height="*"/>
+                <!-- Контент -->
+            </Grid.RowDefinitions>
+
+            <!-- Карточка профиля -->
+            <Border Grid.Row="0" Background="White" CornerRadius="20" Padding="30" Margin="0,0,0,20" Effect="{StaticResource CardShadow}" BorderBrush="#3F51B5" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#E0E0E0" CornerRadius="50" Width="130" Height="200" Margin="0,0,20,0">
+                        <Image x:Name="UserPhoto" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="UserFullName" Text="Имя пользователя" FontSize="28" FontWeight="Bold" Foreground="#3F51B5" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="UserUsername" Text="@username" FontSize="18" Foreground="#757575" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="UserRole" Text="Роль: user" FontSize="16" Foreground="#4CAF50" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="EditProfileButton" Content="Редактировать профиль" Click="EditProfileButton_Click" Padding="15,12" Background="#2196F3" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#42A5F5"/>
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.2"/>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.2"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.2"/>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.2"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button x:Name="AddPhotoButton" Content="Добавить фото" Click="AddPhotoButton_Click" Padding="15,12" Background="#4CAF50" Foreground="White" BorderThickness="0" Cursor="Hand" FontSize="14" FontWeight="SemiBold">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#45A049"/>
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.2"/>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.2"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.2"/>
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.2"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                        <Button x:Name="AddReviewButton" Content="Добавить отзыв" Click="AddReviewButton_Click" Padding="15,12" Background="#4CAF50" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="0,10,0,0" FontSize="14" FontWeight="SemiBold">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#45A049"/>
+                                            <Setter Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Trigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.05" Duration="0:0:0.2"/>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.05" Duration="0:0:0.2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.EnterActions>
+                                            <Trigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.0" Duration="0:0:0.2"/>
+                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.0" Duration="0:0:0.2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </Trigger.ExitActions>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Вкладки (только отзывы) -->
+            <TabControl Grid.Row="1" Margin="0,0,0,20">
+                <TabItem Header="Мои отзывы">
+                    <ListView x:Name="ReviewsListView">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" Margin="5" Padding="15" CornerRadius="8" BorderBrush="#DDD" BorderThickness="1" Effect="{StaticResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding EntityType, StringFormat='Отзыв о {0} ID: {1}'}" FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding ReviewText}" TextWrapping="Wrap" Foreground="#666" Margin="0,0,0,5"/>
+                                        <TextBlock Text="{Binding Rating, StringFormat='Рейтинг: {0:F1}/5 ⭐'}" Foreground="Gold" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding Timestamp, StringFormat='Дата: {0:dd.MM.yyyy HH:mm}'}" Foreground="Gray" HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </TabItem>
+                <TabItem Header="Все отзывы" x:Name="AllReviewsTab" Visibility="Collapsed">
+                    <ListView x:Name="AllReviewsListView">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" Margin="5" Padding="15" CornerRadius="8" BorderBrush="#DDD" BorderThickness="1" Effect="{StaticResource CardShadow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding EntityType, StringFormat='Отзыв о {0} ID: {1}'}" FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding ReviewText}" TextWrapping="Wrap" Foreground="#666" Margin="0,0,0,5"/>
+                                        <TextBlock Text="{Binding Rating, StringFormat='Рейтинг: {0:F1}/5 ⭐'}" Foreground="Gold" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding Timestamp, StringFormat='Дата: {0:dd.MM.yyyy HH:mm}'}" Foreground="Gray" HorizontalAlignment="Right"/>
+                                        <Button Content="Удалить" Click="DeleteAllReviewButton_Click" Padding="10,5" Background="#F44336" Foreground="White" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#D32F2F"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </TabItem>
+            </TabControl>
+
+            <Button x:Name="LogoutButton" Grid.Row="2" Content="Выйти" Click="LogoutButton_Click" HorizontalAlignment="Right" Padding="15,10" Background="#F44336" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="0,20,0,0">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D32F2F"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+    </ScrollViewer>
+</Page>
